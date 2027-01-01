@@ -1,0 +1,37 @@
+# def area(l):
+#     s = []
+#     m =0
+#     for i,a in enumerate(l):
+#         s = a
+#         if s > m:
+#             m = s
+#         s.append(a)
+#     print(m)
+        
+        
+def area(l):
+    l.append(0)
+    stack = []
+    m = 0
+
+    for i, a in enumerate(l):
+        while stack and l[stack[-1]] >= a:
+            h = l[stack.pop()]
+            left = stack[-1] if stack else -1
+            w = i - left - 1
+            curr = h * w
+            if curr > m:
+                m = curr
+        stack.append(i)
+
+    print(m)
+    
+    
+    
+t = int(input())
+while t > 0:
+    n = int(input())
+    l = list(map(int,input().split()))
+    l.sort()
+    area(l[::-1])
+    t-=1
